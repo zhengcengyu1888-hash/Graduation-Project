@@ -1,0 +1,258 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #151515;
+  --muted: #565656;
+  --line: #d9d9d9;
+  --surface: #f5f5f5;
+  --surface-hover: #ececec;
+  --accent: #000;
+  --on-accent: #fff;
+  --green: var(--accent);
+}
+
+body, main, .work, .contact, .hero {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+.nav {
+  background: #fffffff2;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.brand-mark { color: var(--ink); border-color: var(--ink); }
+.brand small { color: var(--muted); }
+.nav-contact { background: var(--paper); border-color: var(--line); }
+.nav-contact:hover { color: var(--on-accent); }
+.nav::after { background: var(--ink); }
+
+.hero > .hero-shade {
+  background:
+    linear-gradient(90deg, #fffffff7 33%, #ffffffdb 43%, #fff5 62%, transparent 83%),
+    linear-gradient(180deg, #fffffff5 9%, transparent 24%, transparent 74%, #fffffff5 100%);
+}
+.hero::after { color: #0000000b; }
+.editorial-masthead, .hero-bottom { color: var(--ink); border-color: #0003; }
+.hero h1, .hero h1 .serif, .hero-english, .video-toggle { color: var(--ink); }
+.hero-topline, .hero-description p, .hero-side { color: #454545; }
+.hero-side { text-shadow: 0 1px 5px #fff9; }
+
+.editorial-cover-label,
+.section-kicker > span:first-child,
+.ability .eyebrow,
+.profile-reference .profile-stamp {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.status-dot { background: var(--accent); box-shadow: none; }
+.round-link, .contact-arrow, .profile-reference .profile-availability {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.round-link:hover > span:last-child { background: #404040; color: var(--on-accent); }
+.contact-arrow:hover { background: #303030; color: var(--on-accent); }
+.profile-availability .status-dot { background: var(--on-accent); }
+
+.work-index.catalogue .catalogue-row { background: var(--paper); border-color: var(--line); }
+.work-index.catalogue .catalogue-row:is(:hover, :focus-visible) { border-color: var(--accent); outline-color: var(--accent); }
+.work-index.catalogue .catalogue-thumbnail { background: radial-gradient(ellipse at 50% 55%, #fff, #ebebeb 85%); }
+.work-index .catalogue-thumbnail::after { border-color: var(--accent); }
+.work-index .catalogue-thumbnail .catalogue-no,
+.work-index-header [lang="en"], .work-index .catalogue-card-title h3 { color: var(--ink); }
+.work-index .catalogue-card-title { border-color: var(--line); }
+.work-index .catalogue-card-title p, .work-index .catalogue-card-title .work-card-category,
+.work-index-note, .work-index-header .card-motion-toggle { color: var(--muted); }
+.work-index-header .card-motion-toggle { border-color: var(--line); }
+.work-index-header .card-motion-toggle:hover { border-color: var(--ink); color: var(--ink); }
+.work-index.catalogue .catalogue-row:is(:hover, :focus-visible) .catalogue-action,
+.work-index.catalogue .catalogue-row:is(:hover, :focus-visible) .catalogue-action > span:last-child {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.music-note-trails span { color: #383838; }
+.product-steam path { stroke: #656565; }
+.chair-motion-light { background: radial-gradient(ellipse, #fff, transparent 67%); }
+.chair-motion-shadow { background: radial-gradient(ellipse, #0004, transparent 70%); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-index .catalogue-thumbnail::before {
+    background: radial-gradient(
+      ellipse at var(--project-light-x, 50%) var(--project-light-y, 50%),
+      #101010 5%, #323232 50%, #666 100%
+    );
+  }
+
+  .work-index .catalogue-row:hover :is(.catalogue-no, .music-note-trails span) { color: var(--on-accent); }
+  .work-index .catalogue-row:hover .product-steam path { stroke: var(--on-accent); }
+  .work-index .catalogue-row:hover .chair-motion-light {
+    background: radial-gradient(ellipse, #fff3, transparent 67%);
+  }
+}
+
+.profile-reference,
+.music-case-dialog,
+.music-case-page,
+.chair-case.music-case-page,
+.sand-packaging,
+:is(.music-case-page, .sand-packaging) .cs-lightbox {
+  --ink: #151515;
+  --accent: #000;
+  --line: #d9d9d9;
+  --muted: #565656;
+}
+
+.profile-reference, .profile-reference .profile-story-grid { background: var(--paper); }
+.profile-reference > .section-kicker { background: var(--surface); }
+.profile-reference > .section-kicker > span:first-child { background: none; color: var(--ink); }
+.profile-reference .profile-cover { background: linear-gradient(145deg, #fff 35%, #eaeaea); }
+.profile-tape { background: #e7e7e7; }
+.profile-reference.profile-editorial h2#profile-name,
+.profile-reference :is(.profile-pretitle, .profile-story h3, .profile-facts) { color: var(--ink); }
+.profile-reference :is(.profile-role, .profile-cover-line, .profile-body, .profile-story h3 > span,
+  .profile-topics, .profile-contact-links, .profile-facts dt, .profile-facts h3 > span,
+  .profile-facts dd small, .profile-facts > p, .profile-facts > p > span) { color: var(--muted); }
+.profile-reference .profile-life-photo::after { background: linear-gradient(0deg, #fff3, transparent 35%); }
+.profile-reference .profile-facts { border-color: var(--ink); }
+.profile-reference :is(.profile-facts h3, .profile-facts dl > div, .profile-contact-links, .profile-topics > span) { border-color: var(--line); }
+.profile-reference .profile-topics > span { background: var(--surface); }
+
+.section-kicker, .contact .section-kicker, footer { border-color: var(--line); }
+.section-kicker > span:last-child, .section-heading > p { color: var(--muted); }
+.section-heading h2, .section-heading h2 .serif,
+.contact h2, .contact h2 .serif, .contact-english, .contact-details > a { color: var(--ink); }
+.ability, .ability:first-child, .ability:last-child, .ability:nth-child(3), .ability:nth-child(4) {
+  background: var(--paper);
+  border-color: var(--line);
+}
+.ability:hover { background: var(--surface); border-color: var(--ink); }
+.ability-top > span:first-child { color: var(--ink); }
+.ability-symbol, .ability > p:not(.eyebrow), .ability-tag, .tool-line, .tool-line p, footer,
+.contact-lead, .contact-details > a > span, .contact-details small { color: var(--muted); }
+.contact { border-top: 1px solid var(--line); }
+.contact::after { color: #00000008; }
+.contact-details > a:hover { color: var(--accent); }
+.contact-details button { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.toast { background: var(--ink); color: var(--on-accent); }
+
+/* Project cases, their shared controls, and artwork frames. */
+.project-dialog, .music-case-dialog, .music-case-page {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.project-dialog::backdrop { background: #0006; }
+.cs-topbar, .cs-chapter-nav { background: #fffffffa; }
+.cs-chapter-nav > p, .cs-chapter-nav > a, .cs-chapter-nav > a > span { color: var(--muted); }
+.cs-chapter-nav > a:hover, .cs-chapter-nav > a[aria-current],
+.cs-chapter-nav > a[aria-current] > span { color: var(--ink); }
+.cs-chapter-nav > a[aria-current] { background: var(--surface-hover); border-color: var(--ink); }
+.music-case-page .cs-close, .close { background: var(--paper); color: var(--ink); border-color: #a0a0a0; }
+.music-case-page .cs-close:hover, .close:hover { background: var(--ink); color: var(--on-accent); }
+.cs-section :is(p, .cs-note), .cs-section-heading > span, .cs-meta,
+.cs-figure figcaption, .cs-simple .cs-inline-placeholder, .cs-palette strong,
+.cs-carousel-controls > span, .cs-exploded-mobile li > span { color: var(--muted); }
+.cs-overview .cs-subtitle, .cs-artifact-breakdown .cs-artifact-lead,
+.cs-artifact-mapping caption, .cs-artifact-source a,
+.cs-artifact-mapping thead, .cs-artifact-mapping tbody td:last-child { color: var(--ink); }
+.cs-artifact-breakdown .cs-artifact-source, .cs-artifact-mapping tbody td,
+.music-case-page .music-annotated-exploded figcaption { color: var(--muted); }
+
+.cs-image-stage, .cs-artifact-pair .cs-image-stage,
+.sand-case .sand-viewer-loading,
+.chair-case .cs-image-stage, .cs-artifact-mapping thead, .cmf-palette {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.cs-palette > div > span { border-color: var(--line); }
+.cs-figure .cs-image-badge,
+:is(.music-case-page, .sand-packaging) .cs-image-open,
+.chair-case :is(.chair-cmfp-board, .chair-views) .cs-image-open {
+  background: #fffffff2;
+  color: var(--ink);
+  border-color: #0003;
+}
+.cs-enlarge-image:hover .cs-image-open { color: var(--ink); border-color: var(--ink); }
+.cs-exploded-mobile li { border-color: var(--line); }
+.cs-project-switch > button { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.cs-project-switch > button:hover { background: var(--surface-hover); }
+.cs-project-switch > button > span { color: var(--muted); }
+:is(.music-case-page, .sand-packaging) .cs-lightbox { background: var(--paper); color: var(--ink); }
+.cs-lightbox-toolbar, .cs-lightbox-toolbar button { border-color: var(--line); }
+.cs-lightbox-toolbar button { background: var(--surface); color: var(--ink); }
+.cs-lightbox > p, .cs-disclosure { color: var(--muted) !important; }
+
+.sand-case.music-case :is(figcaption, .feature-index, .feature-side p, .detail-copy > span, .detail-copy p,
+  .render-slide-caption, .render-slide-caption span,
+  .cmf-palette > p, .case-disclosure, .sand-development-intro, .development-index,
+  .sand-development-grid figcaption small, .development-footnote) { color: var(--muted); }
+.sand-development-grid figcaption strong, .sand-packaging-notes dt { color: var(--ink); }
+.sand-packaging :is(.cs-image-stage, .sand-packaging-notes > div) { border-color: var(--line); }
+.sand-packaging-notes dd { color: var(--muted); }
+.sand-packaging-link, .chair-case .chair-model-action {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: #949494;
+}
+.sand-packaging-link:hover, .chair-case .chair-model-action:hover { background: var(--surface-hover); }
+.sand-packaging-link:focus-visible, .sand-packaging button:focus-visible { outline-color: var(--ink); }
+:is(.music-annotated-exploded, .sand-annotated-structure) svg { color: #535353; }
+:is(.music-annotated-exploded, .sand-annotated-structure) text { fill: var(--ink); }
+.music-annotated-exploded .music-part-index, .sand-annotated-structure .part-number { fill: var(--muted); }
+
+.project-background, .project-background-charts {
+  --background-gold: var(--ink);
+  --background-rule: var(--line);
+  color: var(--ink);
+}
+.project-chart-grid .project-chart, .chair-case :is(.chair-cmfp-details > div, .chair-benchmarks > li, .chair-design-rationale) { background: var(--surface); }
+.project-chart-column:not(:last-child) .project-chart-bar { background: #777; }
+.project-background :is(.project-background-story p, .project-background-reference, .project-background-note),
+.project-chart :is(.project-chart-unit, .project-chart-tick > span, .project-chart-column > span, figcaption),
+.chair-case :is(.chair-cmfp-details dd, .chair-dimensions dt, .chair-decisions dt) { color: var(--muted); }
+.chair-case :is(.chair-cmfp-intro, .chair-cmfp-details dt, .chair-dimensions dd,
+  .chair-design-rationale h3, .chair-decisions dd) { color: var(--ink); }
+.chair-case .chair-dimensions, .chair-case .chair-dimensions > div + div,
+.chair-case .chair-cmfp-palette span { border-color: var(--line); }
+
+:is(.music-case, .music-case-page) .real-model-viewer,
+.chair-case .chair-model-section :is(.cs-model-poster, .real-model-viewer),
+.music-case-page .cs-model-poster { background: var(--surface); border-color: var(--line); }
+:is(.music-case, .music-case-page) :is(.model-topbar, .model-caption, .model-overlay, .model-overlay > p),
+.music-case-page .cs-model-poster > :is(span, p), .chair-case .chair-model-section .cs-model-poster > span { color: var(--muted); }
+:is(.music-case, .music-case-page) :is(.model-viewer button, .showcase-tabs button, .cs-tabs button, .cs-carousel button, .sand-model-selector button),
+.music-case .render-arrow {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: #a0a0a0;
+}
+:is(.music-case, .music-case-page) :is(.model-viewer button:hover, .showcase-tabs button:hover, .sand-model-selector button:hover) { background: var(--surface-hover); }
+:is(.music-case, .music-case-page) :is(.model-viewer button[aria-pressed=true], .showcase-tabs button.active,
+  .cs-tabs button[aria-pressed=true], .cs-carousel button[aria-pressed=true], .sand-model-selector button.active),
+.music-case .render-arrow:hover {
+  background: var(--ink);
+  color: var(--on-accent);
+  border-color: var(--ink);
+}
+.music-case .sand-model-number { color: inherit; }
+:is(.music-case, .music-case-page) .model-loading {
+  background: #fffffff2;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.music-case-page .model-loading progress { accent-color: var(--ink); }
+
+@media (max-width: 700px) {
+  .hero > .hero-shade {
+    background: linear-gradient(180deg, #fffffff5 10%, #ffffffd9 26%, #ffffffd9 61%, #fff6 82%, #fffffff5 100%);
+  }
+
+  .profile-reference .profile-life-photo::after { background: none; }
+  .profile-reference .profile-life-photo img {
+    mask-image: linear-gradient(90deg, transparent, #0005 45%, #000 92%);
+  }
+}

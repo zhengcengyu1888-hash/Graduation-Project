@@ -1,0 +1,184 @@
+.project-background,
+.project-background-charts {
+  --background-gold: #dec5a0;
+  --background-rule: #ffffff25;
+  color: #e9e1d5;
+  margin-bottom: 24px;
+}
+
+.project-background-story {
+  max-width: 62em;
+  margin-bottom: 26px;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--background-gold);
+}
+
+.project-background .project-background-story p,
+.project-background .project-background-reference {
+  color: #c8c0b4;
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 8px 0 0;
+}
+
+.project-background-story h3 {
+  margin: 0;
+  color: var(--background-gold);
+  font-size: clamp(18px, 2vw, 25px);
+  line-height: 1.45;
+}
+
+.project-background-charts > h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+:is(.project-background, .project-background-charts) a {
+  color: var(--background-gold);
+  font-size: 11px;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-background-reference a {
+  display: block;
+  margin-top: 5px;
+}
+
+.project-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--chart-count), minmax(0, 1fr));
+  gap: 14px;
+}
+
+.project-chart-grid .project-chart {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 1.7vw, 21px);
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--background-rule);
+  background: #ffffff04;
+}
+
+.project-chart h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.project-chart-visual {
+  padding: 6px 0 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-chart-unit {
+  color: #b6ada0;
+  font-size: 11px;
+}
+
+.project-chart-plot {
+  position: relative;
+  height: 144px;
+  margin: 23px 1px 0 43px;
+}
+
+.project-chart-tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--background-rule);
+}
+
+.project-chart-tick > span {
+  position: absolute;
+  right: calc(100% + 7px);
+  color: #b6ada0;
+  font-size: 10px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.project-chart-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.project-chart-column {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex: 1 1 0;
+}
+
+.project-chart-bar {
+  position: relative;
+  width: min(46%, 64px);
+  background: var(--background-gold);
+}
+
+.project-chart-column:not(:last-child) .project-chart-bar {
+  background: #9b8362;
+}
+
+@media (forced-colors: active) {
+  .project-chart-column .project-chart-bar {
+    border: 1px solid CanvasText;
+  }
+}
+
+.project-chart-bar > strong {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  color: var(--background-gold);
+  font-size: 12px;
+  line-height: 1;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.project-chart-column > span {
+  position: absolute;
+  top: calc(100% + 5px);
+  inset-inline: 0;
+  text-align: center;
+  color: #c8c0b4;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.project-chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 0;
+  color: #b6ada0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.project-chart figcaption > span {
+  width: 100%;
+}
+
+.project-background .project-background-note {
+  margin-top: 12px;
+  color: #a9a195;
+  font-size: 11px;
+}
+
+.sand-case .sand-background-scene {
+  max-width: 720px;
+  margin: 24px auto 0;
+}
+
+@media (max-width: 710px) {
+  .project-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}

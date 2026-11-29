@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.pdf binary
+*.zip binary
+*.3mf binary
+*.glb filter=lfs diff=lfs merge=lfs -text

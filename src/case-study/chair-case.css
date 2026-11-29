@@ -1,0 +1,376 @@
+.chair-case .cs-image-stage {
+  background: #f8f1e7;
+}
+
+.chair-case .cs-overview .cs-image-stage {
+  background: transparent;
+}
+
+.catalogue .catalogue-chair .catalogue-thumbnail img,
+.project-chair .project-image > img {
+  object-fit: contain;
+  padding: clamp(10px, 1.3vw, 22px);
+}
+
+.project-chair .project-number {
+  color: #423221;
+  background: #fffaf1dc;
+}
+
+.chair-case.music-case-page {
+  --accent: #cbb08b;
+}
+
+.chair-case .chair-intro {
+  max-width: 29em;
+  font-size: 14px;
+}
+
+.chair-case .cs-overview-grid {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr);
+  gap: clamp(20px, 2vw, 32px);
+}
+
+.chair-case .cs-overview .cs-figure {
+  width: 100%;
+}
+
+.chair-case .cs-overview .cs-figure img {
+  height: auto;
+  max-height: none;
+  padding: 0;
+  object-fit: contain;
+}
+
+@media (max-width: 800px) {
+  .chair-case .cs-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chair-case .cs-grid > .cs-figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.chair-case :is(.chair-scenes, .chair-details) .cs-enlarge-image {
+  display: block;
+  aspect-ratio: 3 / 2;
+}
+
+.chair-case :is(.chair-scenes, .chair-details) img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+}
+
+.chair-case .chair-details .cs-enlarge-image {
+  aspect-ratio: 900 / 425;
+}
+
+.chair-case .chair-cmfp-intro {
+  max-width: 54em;
+  margin: 0 0 22px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  color: #e7d2b4;
+  font-size: clamp(14px, 1.4vw, 19px);
+  line-height: 1.8;
+}
+
+.chair-case .chair-cmfp-board img {
+  max-height: none;
+  aspect-ratio: 1672 / 941;
+  padding: 0;
+}
+
+.chair-case .chair-cmfp-board .cs-image-open {
+  position: static;
+  display: block;
+  background: #161615;
+  text-align: right;
+}
+
+.chair-case .chair-cmfp-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 10px;
+}
+
+.chair-case .chair-cmfp-details > div {
+  padding: 12px clamp(10px, 1.4vw, 20px);
+  border-top: 1px solid var(--line);
+  background: #ffffff03;
+}
+
+.chair-case .chair-cmfp-details dt {
+  color: #e7d2b4;
+  font-weight: 700;
+}
+
+.chair-case .chair-cmfp-details dt b {
+  margin-right: 5px;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.chair-case .chair-cmfp-details dd {
+  margin: 5px 0 0;
+  color: #bab6ac;
+  font-size: 12px;
+}
+
+.chair-case .chair-cmfp-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chair-case .chair-cmfp-palette li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chair-case .chair-cmfp-palette span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #ffffff38;
+  border-radius: 2px;
+}
+
+@media (max-width: 800px) {
+  .chair-case .chair-cmfp-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chair-case .chair-view-tabs {
+  justify-content: center;
+  margin: 0 0 16px;
+}
+
+.chair-case .chair-views {
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+
+.chair-case .chair-views .cs-image-stage {
+  background: #fefefe;
+}
+
+.chair-case .chair-views .cs-image-open {
+  position: static;
+  display: block;
+  background: #161615;
+  text-align: right;
+}
+
+.chair-case .chair-design-board {
+  width: min(100%, 680px);
+  margin: 32px auto 0;
+}
+
+.chair-case .chair-design-board img {
+  max-height: none;
+  padding: 0;
+}
+
+.chair-case .chair-dimensions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 28px 0 8px;
+  border-block: 1px solid #ffffff26;
+}
+
+.chair-case .chair-dimensions > div {
+  padding: 13px clamp(5px, 1.5vw, 18px);
+}
+
+.chair-case .chair-dimensions > div + div {
+  border-left: 1px solid #ffffff26;
+}
+
+.chair-case .chair-dimensions dt {
+  color: #b0a69b;
+  font-size: 11px;
+}
+
+.chair-case .chair-dimensions dd {
+  margin: 0;
+  color: #e7d2b4;
+  font-size: clamp(12px, 2vw, 25px);
+  font-variant-numeric: tabular-nums;
+}
+
+.chair-case .chair-dimensions small {
+  font-size: 9px;
+}
+
+.chair-case .chair-model-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  min-height: 42px;
+  border: 1px solid var(--accent);
+  border-radius: 24px;
+  color: #e7d2b4;
+  background: #cbb08b14;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.chair-case .chair-model-action:hover {
+  background-color: #cbb08b22;
+}
+
+.chair-case .chair-model-section button.cs-model-poster:hover {
+  border-color: var(--accent);
+}
+
+.chair-case .chair-model-section {
+  --chair-model-height: clamp(365px, 48vw, 630px);
+}
+
+.chair-case .chair-model-section .chair-model-action {
+  margin: 0 0 14px;
+}
+
+.chair-case .chair-model-section :is(.cs-model-poster, .real-model-viewer) {
+  background: radial-gradient(ellipse at 50% 45%, #302b24, #161615 75%);
+}
+
+.chair-case .chair-model-section .cs-model-poster {
+  min-height: var(--chair-model-height);
+  font-size: 13px;
+}
+
+.chair-case .chair-model-section .cs-model-poster > img {
+  height: min(36vw, 460px);
+  min-height: 245px;
+}
+
+.chair-case .chair-model-section .cs-model-poster > span {
+  padding: 10px 17px;
+  border: 1px solid var(--accent);
+  border-radius: 24px;
+  color: #e7d2b4;
+  font-size: 13px;
+}
+
+.chair-case .chair-model-section .real-model-viewer {
+  margin-bottom: 0;
+}
+
+.chair-case .chair-model-section .real-model-viewer .model-canvas {
+  height: var(--chair-model-height);
+}
+
+@media (pointer: coarse) {
+  .chair-case .chair-model-section .model-overlay > p {
+    display: none;
+  }
+}
+
+.chair-case .chair-research-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chair-case .chair-benchmarks > li {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--line);
+  background: #ffffff03;
+}
+
+.chair-case .chair-research-grid :is(h3, h4) {
+  margin: 0;
+  font-size: 14px;
+}
+
+.chair-case .chair-research-grid p {
+  line-height: 1.65;
+  margin: 8px 0 14px;
+}
+
+.chair-case .chair-research-grid a {
+  color: var(--accent);
+  align-self: flex-start;
+  margin-top: auto;
+  font-size: 11px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chair-case .chair-research-subtitle {
+  font-size: 16px;
+  margin: 28px 0 12px;
+}
+
+.chair-case .chair-design-rationale {
+  margin-top: 28px;
+  padding: clamp(16px, 2.5vw, 32px);
+  border-left: 2px solid var(--accent);
+  background: #cbb08b0b;
+}
+
+.chair-case .chair-design-rationale h3 {
+  margin: 0;
+  color: #e7d2b4;
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.5;
+}
+
+.chair-case .chair-decisions {
+  margin-top: 16px;
+}
+
+.chair-case .chair-decisions > div {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 12px;
+}
+
+.chair-case .chair-decisions dt {
+  color: #bab6ac;
+}
+
+.chair-case .chair-decisions dd {
+  color: #e7d2b4;
+  margin: 4px 0 0;
+}
+
+.chair-case .chair-design-rationale .cs-note {
+  margin: 18px 0 0;
+  font-size: 11px;
+}
+
+@media (max-width: 620px) {
+  .chair-case .chair-research-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chair-case .chair-research .cs-section-heading > span {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .chair-case .chair-dimensions small {
+    display: block;
+  }
+}

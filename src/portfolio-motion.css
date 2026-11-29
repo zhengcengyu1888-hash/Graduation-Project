@@ -1,0 +1,148 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --portfolio-ease: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .hero-title-line {
+    display: inline-block;
+    clip-path: inset(0 -8px);
+  }
+
+  .hero-title-line > span {
+    display: inline-block;
+    animation: portfolio-title-in 740ms var(--portfolio-ease) 120ms both;
+  }
+
+  .hero-title-line:last-child > span {
+    animation-delay: 215ms;
+  }
+
+  .hero :is(.editorial-masthead, .editorial-cover-label, .hero-topline, .hero-english, .hero-description, .hero-bottom) {
+    animation: portfolio-fade-up 650ms var(--portfolio-ease) both;
+  }
+
+  .hero .hero-english { animation-delay: 310ms; }
+  .hero .hero-description { animation-delay: 390ms; }
+  .hero .hero-bottom { animation-delay: 470ms; }
+
+  @supports (view-timeline-name: --hero-scroll) and (animation-range: exit-crossing 0% exit-crossing 70%) {
+    .hero {
+      view-timeline-name: --hero-scroll;
+      view-timeline-inset: 0;
+    }
+
+    .hero > .hero-backdrop {
+      animation: portfolio-hero-depth auto linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit-crossing 0% exit-crossing 70%;
+    }
+  }
+
+  .catalogue .catalogue-row {
+    transition:
+      opacity 500ms var(--portfolio-ease),
+      transform 500ms var(--portfolio-ease),
+      border-color 260ms ease,
+      background-color 260ms ease;
+  }
+
+  .project-dialog[open] {
+    animation: portfolio-dialog-in 360ms var(--portfolio-ease);
+  }
+
+  .project-dialog[open]::backdrop {
+    animation: portfolio-backdrop-in 280ms ease-out;
+  }
+
+  .project-dialog[open] :is(.cs-overview-grid > div:first-child, .cs-cover-copy) {
+    animation: portfolio-cover-copy 460ms var(--portfolio-ease) 90ms backwards;
+  }
+
+  .project-dialog[open] :is(.cs-overview-grid .cs-figure img, .cs-product-cover-stage) {
+    animation: portfolio-cover-image 660ms var(--portfolio-ease) 80ms backwards;
+  }
+
+  .contact h2.reveal { transition-delay: 60ms; }
+  .contact-details.reveal { transition-delay: 130ms; }
+  .contact:focus-within .reveal { opacity: 1; transform: none; }
+
+  @supports (animation-timeline: scroll(root block)) {
+    .nav::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: #d7bb95;
+      pointer-events: none;
+      transform-origin: left center;
+      animation: portfolio-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .catalogue .catalogue-action {
+    transition: transform 320ms var(--portfolio-ease), background-color 230ms ease, color 230ms ease;
+  }
+
+  .catalogue .catalogue-row:hover .catalogue-action,
+  .catalogue .catalogue-row:focus-visible .catalogue-action {
+    transform: translate(3px, -3px);
+  }
+
+  .catalogue-thumbnail::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #e3c89d87;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .catalogue-row:is(:hover, :focus-visible) .catalogue-thumbnail::after {
+    opacity: 1;
+  }
+
+}
+
+@keyframes portfolio-hero-depth {
+  from { transform: scale(1); }
+  to { transform: translateY(1.5%) scale(1.12); }
+}
+
+@keyframes portfolio-title-in {
+  from { transform: translateY(108%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes portfolio-fade-up {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes portfolio-dialog-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes portfolio-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes portfolio-cover-copy {
+  from { opacity: .3; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes portfolio-cover-image {
+  from { opacity: .4; scale: .96; clip-path: inset(0 9% 12%); }
+  to { opacity: 1; scale: 1; clip-path: inset(0); }
+}
+
+@keyframes portfolio-scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

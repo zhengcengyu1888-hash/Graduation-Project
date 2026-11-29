@@ -1,0 +1,56 @@
+.catalogue-reel {
+  --reel-gap: clamp(18px, 2.8vw, 48px);
+  overflow: clip;
+  padding-block: 27px;
+  margin-block: -27px;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+
+.catalogue .catalogue-reel-track {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: none;
+  gap: var(--reel-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.catalogue-reel-item {
+  flex: 0 0 calc((100% - 2 * var(--reel-gap)) / 3);
+  min-width: 0;
+  display: flex;
+}
+
+.catalogue .catalogue-reel .catalogue-row {
+  cursor: inherit;
+  opacity: 1;
+  transform: none;
+  user-select: none;
+}
+
+.catalogue-reel img {
+  -webkit-user-drag: none;
+}
+
+.catalogue-reel.reel-dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 820px) {
+  .catalogue-reel-item {
+    flex-basis: min(84%, 365px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalogue-reel.reel-visible {
+    animation: catalogue-reel-arrive 640ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes catalogue-reel-arrive {
+  from { opacity: .2; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
