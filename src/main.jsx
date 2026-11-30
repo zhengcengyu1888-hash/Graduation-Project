@@ -38,11 +38,11 @@ const projects = [
     id: 'piggy',
     no: '04',
     english: 'PIGGY DAYS',
-    name: '猪猪同学',
-    subtitle: '猪猪日常 · 表情盲盒系列',
-    category: '角色设计 · 3D 打印盲盒',
+    name: '猪猪同学 IP 设计',
+    subtitle: '角色形象 · 表情延展 · 实体盲盒',
+    category: 'IP 形象设计 · 角色与衍生品',
     image: 'piggy-days/cover.png',
-    description: '以日常表情与生活动作为切入点，将猪猪角色延展为盲盒包装和 3D 打印实物。',
+    description: '以猪猪同学为核心 IP，将日常情绪转化为角色表情与动作，并延展为包装与实体盲盒。',
   },
 ];
 const Arrow = ({diagonal=false}) => <span aria-hidden="true">{diagonal?'↗':'↗'}</span>;

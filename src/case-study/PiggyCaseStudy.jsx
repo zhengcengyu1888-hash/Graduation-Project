@@ -21,7 +21,7 @@ export default function PiggyCaseStudy({onClose, onPrevious}) {
  return (
   <div className="music-case-page piggy-case" ref={root}>
    <div className="cs-topbar">
-    <span>猪猪同学 <small>/ PIGGY DAYS</small></span>
+    <span>猪猪同学 IP 设计 <small>/ CHARACTER IP DESIGN</small></span>
     <button type="button" className="cs-close" onClick={onClose} aria-label="关闭项目详情">关闭 ×</button>
    </div>
    <div className="cs-layout">
@@ -30,13 +30,13 @@ export default function PiggyCaseStudy({onClose, onPrevious}) {
      <CaseSection chapter={chapters[0]} className="cs-overview">
       <div className="piggy-overview-grid">
        <div className="cs-project-bilingual">
-        <p className="piggy-kicker" lang="en">CHARACTER DESIGN / PHYSICAL TOY</p>
-        <h1 id="piggy-title">猪猪同学</h1>
+        <p className="piggy-kicker" lang="en">CHARACTER IP DESIGN / BRAND EXTENSIONS</p>
+        <h1 id="piggy-title">猪猪同学 IP 设计</h1>
         <p className="cs-project-title-en" lang="en">PIGGY DAYS</p>
-        <p className="cs-subtitle">猪猪日常 · 表情盲盒系列</p>
+        <p className="cs-subtitle">角色形象 · 表情延展 · 实体盲盒</p>
         <p className="cs-project-summary-en" lang="en">Everyday moods, brought to life.</p>
-        <p className="piggy-intro">用表情记录日常，把屏幕里的小猪角色变成可以拿在手里的盲盒玩具。</p>
-        <div className="cs-meta"><span>角色表情设计</span><span>三维建模</span><span>盲盒包装</span></div>
+        <p className="piggy-intro">以猪猪同学为核心 IP，将日常情绪转化为角色表情与动作，并延展为包装与实体盲盒。</p>
+        <div className="cs-meta"><span>IP 形象设计</span><span>表情延展</span><span>衍生品与包装</span></div>
         <p className="piggy-print-status">已完成 3D 打印实物</p>
        </div>
        <CaseFigure src="piggy-days/cover.png" alt="猪猪日常盲盒系列封面设计" caption="系列封面设计" badge="设计稿" priority onEnlarge={setLightbox}/>
