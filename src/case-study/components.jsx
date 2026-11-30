@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import useDialog from '../useDialog.js';
 export const asset = name=>`/assets/${name}`;
 
 export function Placeholder({title,hint='',image=false,ratio='4 / 3',className=''}){
@@ -77,11 +78,11 @@ export function SectionNavigation({chapters,containerRef,label='古蜀回响章�
    const offset=window.innerWidth<=800?160:110;const rootTop=dialog.getBoundingClientRect().top;
    let current=chapters[0].id;
    for(const chapter of chapters){const el=containerRef.current.querySelector(`#${chapter.id}`);if(el&&el.getBoundingClientRect().top-rootTop<=offset+8)current=chapter.id;}
-   if(dialog.scrollTop+dialog.clientHeight>=dialog.scrollHeight-4)current=chapters.at(-1).id;
+   if(dialog.scrollTop+dialog.clientHeight>=dialog.scrollHeight-4)current=chapters[chapters.length-1].id;
    setActive(current);
   });};
-  dialog.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);const observer=new ResizeObserver(update);observer.observe(containerRef.current);update();
-  return()=>{dialog.removeEventListener('scroll',update);window.removeEventListener('resize',update);observer.disconnect();cancelAnimationFrame(frame);};
+  dialog.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);const observer=typeof ResizeObserver==='function'?new ResizeObserver(update):null;observer?.observe(containerRef.current);update();
+  return()=>{dialog.removeEventListener('scroll',update);window.removeEventListener('resize',update);observer?.disconnect();cancelAnimationFrame(frame);};
  },[chapters,containerRef]);
  useEffect(()=>{const link=navRef.current?.querySelector('[aria-current="location"]');if(window.innerWidth<=800&&link){const nav=navRef.current;nav.scrollTo({left:link.offsetLeft-nav.offsetLeft-nav.clientWidth/2+link.clientWidth/2,behavior:'auto'});}},[active]);
  function jump(e,id){e.preventDefault();scrollToCaseSection(containerRef.current.querySelector(`#${id}`));}
@@ -89,7 +90,8 @@ export function SectionNavigation({chapters,containerRef,label='古蜀回响章�
 }
 export function ImageLightbox({image,onClose}){
  const ref=useRef(null);const [zoom,setZoom]=useState(1);
- useEffect(()=>{if(!image)return;const previous=document.activeElement;ref.current.showModal();setZoom(1);return()=>{previous?.focus();};},[image]);
+ useDialog(ref, image, onClose);
+ useEffect(()=>{if(image)setZoom(1);},[image]);
  if(!image)return null;
  const change=amount=>setZoom(v=>Math.max(.5,Math.min(4,Number((v+amount).toFixed(2)))));
  const { frame } = image;

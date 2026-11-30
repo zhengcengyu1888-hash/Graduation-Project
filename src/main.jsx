@@ -6,6 +6,7 @@ import './editorial.css';
 import './profile-theme.css';
 import './portfolio-motion.css';
 import AboutProfile from './AboutProfile.jsx';
+import useDialog from './useDialog.js';
 import MusicCasePage from './case-study/MusicCaseStudy.jsx';
 import ChairCaseStudy from './case-study/ChairCaseStudy.jsx';
 import PiggyCaseStudy from './case-study/PiggyCaseStudy.jsx';
@@ -232,7 +233,7 @@ function SandCaseStudy({onClose}){
 
 function ProjectDialog({project,onClose,onSelect}) {
  const ref=useRef(null);
- useEffect(()=>{if(!project)return; const previous=document.activeElement; ref.current.showModal(); document.body.style.overflow='hidden'; return()=>{document.body.style.overflow='';previous?.focus();};},[project]);
+ useDialog(ref, project, onClose, true);
  if(!project)return null;
  if(project.id==='music')return <dialog ref={ref} className="project-dialog music-dialog music-case-dialog" onCancel={onClose} onClick={e=>{if(e.target===e.currentTarget)onClose();}}><MusicCasePage key="music-case-page" onClose={onClose} onNext={()=>{ref.current.scrollTop=0;onSelect(projects.find(p=>p.id==='sand'));}} explodedDiagram={<MusicExplodedDiagram compact/>}/></dialog>;
  if(project.id==='sand')return <dialog ref={ref} className="project-dialog music-dialog music-case-dialog" aria-labelledby="sand-title" onCancel={onClose} onClick={e=>{if(e.target===e.currentTarget)onClose();}}><SandCaseStudy onClose={onClose}/></dialog>;
